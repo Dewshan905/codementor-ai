@@ -1,0 +1,15 @@
+node_modules
+.dist
+.env
+.env.*
+!.env.example
+coverage
+apps/*/dist
+apps/*/node_modules
+packages/*/dist
+packages/*/node_modules
+apps/server/prisma/dev.db
+apps/server/prisma/*.db
+apps/server/prisma/migrations
+.DS_Store
+.vscode/*.log

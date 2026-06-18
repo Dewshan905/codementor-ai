@@ -1,0 +1,23 @@
+{
+  "name": "codementor-ai",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev --workspace @codementor/shared\" \"npm run dev --workspace @codementor/server\" \"npm run dev --workspace @codementor/web\"",
+    "build": "npm run build --workspace @codementor/shared && npm run build --workspace @codementor/server && npm run build --workspace @codementor/web",
+    "lint": "npm run lint --workspace @codementor/shared && npm run lint --workspace @codementor/server && npm run lint --workspace @codementor/web",
+    "db:generate": "npm run db:generate --workspace @codementor/server",
+    "db:migrate": "npm run db:migrate --workspace @codementor/server",
+    "db:studio": "npm run db:studio --workspace @codementor/server",
+    "prisma:deploy": "npm run prisma:deploy --workspace @codementor/server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.1",
+    "typescript": "^5.5.4"
+  }
+}
